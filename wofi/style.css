@@ -1,0 +1,70 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
+    font-size: 16px;
+}
+
+
+window {
+    margin: 0px;
+    border: 2px solid #bd93f9; /* Mov pastel asortat cu Hyprland */
+    border-radius: 12px;
+    background-color: rgba(25, 29, 36, 0.80); /* Fundal Nordic semi-transparent pentru blur */
+}
+
+#input {
+    margin: 12px;
+    padding: 8px 14px;
+    border: 1px solid #2e3440;
+    border-radius: 8px;
+    color: #eceff4;
+    background-color: rgba(46, 52, 64, 0.70);
+}
+
+#input:focus {
+    border: 1px solid #fef65b; /* Contur verde când scrii */
+}
+
+#inner-box {
+    margin: 0px 12px 12px 12px;
+    border: none;
+    background-color: transparent;
+}
+
+#outer-box {
+    margin: 0px;
+    border: none;
+    background-color: transparent;
+}
+
+#scroll {
+    margin: 0px;
+    border: none;
+}
+
+#text {
+    margin-left: 10px;
+    color: #d8dee9;
+}
+
+#entry {
+    padding: 14px 18px;
+    margin: 4px 0px;
+    border-radius: 10px;
+    background-color: transparent;
+}
+
+
+#entry:selected {
+    background-color: rgba(254,246,91);
+    border: 1px solid #8a9aa7;
+}
+
+#entry:selected #text {
+    color: #00ff66;
+    font-weight: bold;
+}
+
+#img {
+    background-color: transparent;
+}
+
