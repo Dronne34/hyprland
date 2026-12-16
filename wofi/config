@@ -1,5 +1,5 @@
 width=900
-height=460
+height=500
 location=center
 show=drun
 prompt=Caută aplicații...
@@ -11,6 +11,6 @@ orientation=vertical
 content_halign=fill
 insensitive=true
 allow_images=true
-image_size=26
+image_size=20
 gtk_dark=true
 

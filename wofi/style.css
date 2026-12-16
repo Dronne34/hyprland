@@ -1,31 +1,30 @@
-* {
-    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
-    font-size: 16px;
-}
-
-
 window {
     margin: 0px;
-    border: 2px solid #bd93f9; /* Mov pastel asortat cu Hyprland */
-    border-radius: 12px;
-    background-color: rgba(25, 29, 36, 0.80); /* Fundal Nordic semi-transparent pentru blur */
+    border: 1px solid #4F535C;
+    border-radius: 16px;
+    /* #252C35 convertit în RGBA cu 80% opacitate (20% transparență) */
+    background-color: rgba(37, 44, 53, 0.6);
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 15px;
 }
 
 #input {
-    margin: 12px;
-    padding: 8px 14px;
-    border: 1px solid #2e3440;
-    border-radius: 8px;
-    color: #eceff4;
-    background-color: rgba(46, 52, 64, 0.70);
+    margin: 15px 15px 10px 15px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    color: #cdd6f4;
+    /* #313244 convertit în RGBA cu 70% opacitate */
+    background-color: rgba(49, 50, 68, 0.6);
+    outline: none;
 }
 
 #input:focus {
-    border: 1px solid #fef65b; /* Contur verde când scrii */
+    border: 1px solid #C0BB4C;
 }
 
 #inner-box {
-    margin: 0px 12px 12px 12px;
+    margin: 5px 15px 15px 15px;
     border: none;
     background-color: transparent;
 }
@@ -39,32 +38,34 @@ window {
 #scroll {
     margin: 0px;
     border: none;
+    background-color: transparent;
 }
 
 #text {
-    margin-left: 10px;
-    color: #d8dee9;
+    margin: 0px 10px;
+    border: none;
+    color: #cdd6f4;
 }
 
 #entry {
-    padding: 14px 18px;
-    margin: 4px 0px;
+    padding: 8px 12px;
+    margin: 3px 0px;
     border-radius: 10px;
     background-color: transparent;
 }
 
-
 #entry:selected {
-    background-color: rgba(254,246,91);
-    border: 1px solid #8a9aa7;
+    /* #313244 convertit în RGBA cu 85% opacitate */
+    background-color: rgba(49, 50, 68, 0.65);
+    outline: none;
 }
 
-#entry:selected #text {
-    color: #00ff66;
+#text:selected {
+    color: #89b4fa;
     font-weight: bold;
 }
 
 #img {
-    background-color: transparent;
+    margin-right: 5px;
 }
 

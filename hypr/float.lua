@@ -69,3 +69,35 @@ hl.window_rule({
 	size = "1000 700",
 	center = true,
 })
+
+-- Dialoguri și ferestre de progres Thunar
+hl.window_rule({
+	name = "thunar-dialogs",
+	match = {
+		class = "^(thunar)$",
+		title = "^(File Operation Progress|Confirm to replace files|Confirm Replace|Rename.*|.*Properties)$",
+	},
+	float = true,
+	center = true,
+})
+
+-- Dimensiune fixă pentru bara de progres la copiere/mutare
+hl.window_rule({
+	name = "thunar-progress-size",
+	match = {
+		class = "^(thunar)$",
+		title = "^(File Operation Progress)$",
+	},
+	size = "500 180",
+})
+
+-- Dialoguri standard de sistem (Open File, Save As, etc.) în orice aplicație
+hl.window_rule({
+	name = "system-file-dialogs",
+	match = {
+		title = "^(Open File|Select a File|Choose wallpaper|Open Folder|Save As|Save File|File Upload)(.*)$",
+	},
+	float = true,
+	center = true,
+	size = "900 600",
+})
