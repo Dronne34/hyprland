@@ -34,23 +34,24 @@ fi
 echo -e "${GREEN}Official packages installed!${NC}\n"
 xdg-user-dirs-update --force
 
-# 2. Instalare pachete AUR din pkglist_aur.txt (fără helper extern)
+# 2. Instalare pachete AUR din pkglist_aur.txt (pe disc, nu in /tmp)
 echo -e "Installing AUR packages..."
+mkdir -p "$HOME/.cache"
 if [ -f "$REPO_DIR/pkglist_aur.txt" ]; then
   while read -r package; do
     [[ -z "$package" ]] && continue
     if ! pacman -Qm "$package" &>/dev/null; then
       echo -e "-> Installing $package from AUR..."
-      rm -rf "/tmp/aur-$package"
-      git clone "https://${AUR_SUB}.${ARCH_DOM}.${TLD}/${package}.git" "/tmp/aur-$package"
-      (cd "/tmp/aur-$package" && makepkg -fsi --noconfirm)
-      rm -rf "/tmp/aur-$package"
+      rm -rf "$HOME/.cache/aur-$package"
+      git clone "https://${AUR_SUB}.${ARCH_DOM}.${TLD}/${package}.git" "$HOME/.cache/aur-$package"
+      (cd "$HOME/.cache/aur-$package" && makepkg -fsi --noconfirm)
+      rm -rf "$HOME/.cache/aur-$package"
     else
       echo -e "-> $package is already installed. Skipping."
     fi
   done < "$REPO_DIR/pkglist_aur.txt"
 fi
-echo -e "${GREEN}AUR packages installed!${NC}\n"
+
 
 # 3. Restaurare configuratii din repo-ul curent (config/ si home/)
 echo -e "Restoring dotfiles (config & home)..."
