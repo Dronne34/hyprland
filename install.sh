@@ -139,6 +139,12 @@ if [ -d "$REPO_DIR/system" ]; then
   [ -f "$REPO_DIR/system/99-elan-touchpad.rules" ] && sudo cp -f "$REPO_DIR/system/99-elan-touchpad.rules" /etc/udev/rules.d/
   sudo udevadm control --reload-rules && sudo udevadm trigger
 fi
+# Activare UTF-8 (necesar pentru simbolurile Nerd Fonts in terminal si Neovim)
+sudo sed -i 's/^#en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
+sudo locale-gen
+echo "LANG=en_US.UTF-8" | sudo tee /etc/locale.conf
+fc-cache -fv
+
 
 # 8. Servicii si plugin-uri Tmux
 sudo systemctl start man-db.service || true
