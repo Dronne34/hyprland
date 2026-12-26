@@ -1,0 +1,35 @@
+[general]
+# Rata de reîmprospătare (poți pune 60 sau 120 în funcție de monitor)
+framerate = 60
+
+# Auto-ajustare sensibilitate
+autosens = 1
+
+# Numărul de bare (0 = umple automat tot ecranul)
+bars = 0
+
+# Lățimea minimă pentru linii subțiri (1 caracter în terminal)
+bar_width = 1
+bar_spacing = 1
+
+# Dacă vrei stil "undă" (linie continuă) în loc de bare verticale, decomentează linia de mai jos:
+; waveform = 1
+
+[color]
+# Fundal transparent/implicit al terminalului
+background = default
+
+# Culoare albastră (poți folosi 'blue', 'cyan' sau un cod hex precum '#0088ff')
+foreground = '#D49091'
+
+# Dacă preferi un gradient albastru, setează gradient = 1 și decomentează liniile de mai jos:
+gradient = 0
+; gradient_count = 2
+; gradient_color_1 = '#0055ff'
+; gradient_color_2 = '#00d4ff'
+
+[smoothing]
+# Netezire pentru o mișcare fluidă
+integral = 77
+monstercat = 0
+waves = 0

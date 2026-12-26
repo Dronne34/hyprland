@@ -1,0 +1,1 @@
+ACTION=="add", SUBSYSTEM=="i2c", ATTR{name}=="DELL08BD:00", TEST=="power/control", ATTR{power/control}="on"

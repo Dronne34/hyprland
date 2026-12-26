@@ -1,0 +1,80 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 0,
+
+    "modules-left": ["hyprland/workspaces", "hyprland/window"],
+    "modules-center": ["clock"],
+    "modules-right": [
+        "custom/updates",
+        "pulseaudio",
+        "backlight",
+        "network",
+        "battery",
+        "tray"
+    ],
+
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "all-outputs": true,
+        "persistent-workspaces": {
+            "*": 6
+        }
+    },
+
+    "hyprland/window": {
+        "format": "  {}",
+        "max-length": 50,
+        "separate-outputs": true
+    },
+
+    "clock": {
+        "format": "<span size='15000'>\udb82\udd54</span>  {:%H:%M  •  %d %b}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+
+    "pulseaudio": {
+        "format": "<span size='15000'>{icon}</span>  {volume}%",
+        "format-muted": "<span size='15000'>\udb81\udf5f</span>  Mut",
+        "format-icons": {
+            "default": ["\udb81\udd7f", "\udb81\udd80", "\udb81\udd7e"]
+        },
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "alacritty --class pulsemixer -e pulsemixer"
+    },
+
+    "backlight": {
+        "format": "<span size='15000'>\udb80\udce0</span>  {percent}%"
+    },
+
+    "network": {
+        "format-wifi": "<span size='15000'>\udb82\udd28</span>  {essid}",
+        "format-ethernet": "<span size='15000'>\udb80\ude00</span>  Cablu",
+        "format-disconnected": "<span size='15000'>\udb82\udd2d</span>  Offline",
+        "tooltip-format": "{ipaddr}/{cidr}"
+    },
+
+    "battery": {
+        "states": { "warning": 30, "critical": 15 },
+        "format": "<span size='15000'>{icon}</span>  {capacity}%",
+        "format-charging": "<span size='15000'>\udb80\udc84</span>  {capacity}%",
+        "format-icons": ["\udb80\udc7a", "\udb80\udc7c", "\udb80\udc7e", "\udb80\udc80", "\udb80\udc79"]
+    },
+
+    "tray": {
+        "icon-size": 17,
+        "spacing": 8
+    },
+
+    "custom/updates": {
+        "format": "<span size='15000'>\udb81\udeb0</span>  {}",
+        "return-type": "json",
+        "exec": "~/.config/waybar/updates.sh",
+        "interval": 3600,
+        "on-click": "alacritty --class alacritty-float -e sudo pacman -Syu && pkill -RTMIN+8 waybar",
+        "signal": 8
+    }
+}
+
