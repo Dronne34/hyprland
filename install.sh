@@ -27,7 +27,7 @@ command -v git >/dev/null 2>&1 || {
 
 # 1. Instalare pachete oficiale din pkglist_oficiale.txt
 echo -e "Installing official packages..."
-sudo pacman -Syu --needed --noconfirm base-devel git curl zsh
+sudo pacman -Syu --needed --noconfirm base-devel curl zsh
 if [ -f "$REPO_DIR/pkglist_oficiale.txt" ]; then
   sudo pacman -S --needed --noconfirm - < "$REPO_DIR/pkglist_oficiale.txt"
 fi
