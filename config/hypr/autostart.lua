@@ -1,0 +1,7 @@
+hl.on("hyprland.start", function()
+	hl.exec_cmd("/usr/lib/mate-polkit/polkit-mate-authentication-agent-1")
+	hl.exec_cmd("dunst")
+	hl.exec_cmd("hypridle")
+	hl.exec_cmd("swaybg -i ~/.config/screen/Desktop-60.jpg -m fill")
+	hl.exec_cmd("waybar")
+end, { once = true })
