@@ -1,4 +1,5 @@
 hl.on("hyprland.start", function()
+	hl.exec_cmd("xrdb -merge ~/.Xresources")
 	hl.exec_cmd("/usr/lib/mate-polkit/polkit-mate-authentication-agent-1")
 	hl.exec_cmd("dunst")
 	hl.exec_cmd("hypridle")

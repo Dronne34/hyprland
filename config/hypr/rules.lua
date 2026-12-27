@@ -41,10 +41,22 @@ hl.window_rule({
 	workspace = "4",
 })
 
--- Tag 5: Muzică & Vizualizatoare
+-- Suprascrie St-ws4 doar când st este pornit cu -n yazi -> Workspace 2
 hl.window_rule({
-	name = "audio-ws5",
+	name = "yazi-st-ws2",
+	match = { initial_title = "^(yazi)$" },
+	workspace = "2",
+})
+
+-- Tag 5: Muzică & Vizualizatoare (suprascrie terminalele de pe WS 4)
+hl.window_rule({
+	name = "audio-class-ws5",
 	match = { class = "^(ncmpcpp|cava|ffplay)$" },
+	workspace = "5",
+})
+hl.window_rule({
+	name = "audio-st-ws5",
+	match = { initial_title = "^(ncmpcpp|cava|ffplay)$" },
 	workspace = "5",
 })
 

@@ -32,7 +32,7 @@ hl.config({
 	},
 	master = {
 		new_status = "master",
-		mfact = 0.58,
+		mfact = 0.60,
 	},
 	misc = {
 		force_default_wallpaper = 0,

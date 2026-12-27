@@ -94,3 +94,20 @@ hl.bind("CTRL + ALT + P", hl.dsp.exec_cmd("hyprpicker -a"))
 hl.bind("CTRL + ALT + M", hl.dsp.exec_cmd("sh -c 'mpv \"$(wl-paste)\"'"))
 hl.bind("SUPER + SHIFT + M", hl.dsp.exec_cmd("alacritty --class x_mem -e htop"))
 hl.bind("CTRL + ALT + S", hl.dsp.exec_cmd("st"))
+
+-- Muzică & Vizualizator pe Workspace 5
+hl.bind("CTRL + ALT + N", hl.dsp.exec_cmd("st -n ncmpcpp -e ncmpcpp"))
+hl.bind("CTRL + ALT + C", hl.dsp.exec_cmd("st -n cava -e cava"))
+hl.bind("SUPER + ALT + M", hl.dsp.exec_cmd("sh -c 'st -n cava -e cava & sleep 0.2 && st -n ncmpcpp -e ncmpcpp &'"))
+
+-- Control multimedia pentru ncmpcpp (MPD)
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("mpc -h 127.0.0.1 -p 6500 toggle"), { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("mpc -h 127.0.0.1 -p 6500 toggle"), { locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("mpc -h 127.0.0.1 -p 6500 next"), { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("mpc -h 127.0.0.1 -p 6500 prev"), { locked = true })
+hl.bind("XF86AudioStop", hl.dsp.exec_cmd("mpc -h 127.0.0.1 -p 6500 stop"), { locked = true })
+
+-- Control ncmpcpp (MPD) pe tastele F4 / F5 / F6
+hl.bind("F4", hl.dsp.exec_cmd("mpc -h 127.0.0.1 -p 6500 prev"), { locked = true })
+hl.bind("F5", hl.dsp.exec_cmd("mpc -h 127.0.0.1 -p 6500 toggle"), { locked = true })
+hl.bind("F6", hl.dsp.exec_cmd("mpc -h 127.0.0.1 -p 6500 next"), { locked = true })

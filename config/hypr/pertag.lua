@@ -1,5 +1,5 @@
 local mainMod = "ALT"
-local default_gaps = 10
+local default_gaps = 6
 local state_file = "/tmp/hypr_pertag_state.lua"
 
 -- Încarcă starea salvată anterior (ca să nu se piardă la reload / salvare în nvim)
@@ -48,6 +48,34 @@ end
 for ws_id, _ in pairs(pertag_gaps) do
 	apply_ws_gaps(ws_id)
 end
+
+-- Resetează automat gaps-urile la default când un workspace modificat rămâne gol
+hl.on("window.destroy", function()
+	local all_windows = hl.get_windows()
+	local occupied = {}
+	for _, win in ipairs(all_windows) do
+		if win.workspace and win.workspace.id then
+			occupied[win.workspace.id] = true
+		end
+	end
+
+	local changed = false
+	for ws_id, _ in pairs(pertag_gaps) do
+		if not occupied[ws_id] then
+			pertag_gaps[ws_id] = nil
+			hl.workspace_rule({
+				workspace = tostring(ws_id),
+				gaps_out = default_gaps,
+				gaps_in = default_gaps,
+			})
+			changed = true
+		end
+	end
+
+	if changed then
+		save_state()
+	end
+end)
 
 -- ALT + minus: scade gaps doar pe workspace-ul curent
 hl.bind(mainMod .. " + minus", function()

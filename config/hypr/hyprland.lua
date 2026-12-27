@@ -10,6 +10,8 @@ hl.monitor({
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORM", "wayland")
+hl.env("MPD_HOST", "127.0.0.1")
+hl.env("MPD_PORT", "6500")
 hl.env("GDK_BACKEND", "wayland,x11")
 
 -- 3. MODULE
