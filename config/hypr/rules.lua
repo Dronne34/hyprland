@@ -13,7 +13,7 @@ hl.window_rule({
 })
 hl.window_rule({
 	name = "editors-ws2",
-	match = { class = "^(sublime_text|Sublime_text|meld|Meld|yazi)$" },
+	match = { class = "^(sublime_text|Sublime_text|meld|Meld|org\\.gnome\\.Meld|yazi)$" },
 	workspace = "2",
 })
 
