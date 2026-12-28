@@ -1,4 +1,2 @@
 brave-bin
 checkupdates-systemd-git
-sublime-text-4
-trizen

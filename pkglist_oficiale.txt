@@ -7,8 +7,6 @@ alsa-utils
 arch-wiki-docs
 atool
 awesome-terminal-fonts
-base
-base-devel
 bash-completion
 bat
 bind
@@ -155,7 +153,6 @@ qt5-wayland
 qt6-wayland
 reflector
 ripgrep
-rofi
 rsync
 screen
 sdparm
@@ -199,7 +196,6 @@ usb_modeswitch
 usbmuxd
 usbutils
 vdpauinfo
-vifm
 vulkan-intel
 waybar
 wget

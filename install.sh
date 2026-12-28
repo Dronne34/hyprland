@@ -16,7 +16,7 @@ AUR_SUB="aur"
 ARCH_DOM="archlinux"
 TLD="org"
 USER_GH="Dronne34"
-ST_REPO="st-9.3"   # <-- Verifică dacă repo-ul tău pe GitHub se numește st-9.3 sau st
+ST_REPO="st-9.3" # <-- Verifică dacă repo-ul tău pe GitHub se numește st-9.3 sau st
 
 GREEN='\033[0;32m'
 NC='\033[0m'
@@ -29,7 +29,7 @@ command -v git >/dev/null 2>&1 || {
 echo -e "Installing official packages..."
 sudo pacman -Syu --needed --noconfirm base-devel curl zsh
 if [ -f "$REPO_DIR/pkglist_oficiale.txt" ]; then
-  sudo pacman -S --needed --noconfirm - < "$REPO_DIR/pkglist_oficiale.txt"
+  sudo pacman -S --needed --noconfirm - <"$REPO_DIR/pkglist_oficiale.txt"
 fi
 echo -e "${GREEN}Official packages installed!${NC}\n"
 xdg-user-dirs-update --force
@@ -49,9 +49,8 @@ if [ -f "$REPO_DIR/pkglist_aur.txt" ]; then
     else
       echo -e "-> $package is already installed. Skipping."
     fi
-  done < "$REPO_DIR/pkglist_aur.txt"
+  done <"$REPO_DIR/pkglist_aur.txt"
 fi
-
 
 # 3. Restaurare configuratii din repo-ul curent (config/ si home/)
 echo -e "Restoring dotfiles (config & home)..."
@@ -145,9 +144,8 @@ sudo locale-gen
 echo "LANG=en_US.UTF-8" | sudo tee /etc/locale.conf
 fc-cache -fv
 
-
 # 8. Servicii si plugin-uri Tmux
 sudo systemctl start man-db.service || true
-
+ya pkg install
 
 echo -e "${GREEN}All done for Hyprland! Reboot and enjoy.${NC}"
