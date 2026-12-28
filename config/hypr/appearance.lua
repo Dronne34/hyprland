@@ -9,8 +9,8 @@ hl.config({
 		},
 	},
 	general = {
-		gaps_in = 6,
-		gaps_out = 6,
+		gaps_in = 10,
+		gaps_out = 10,
 		border_size = 1,
 		layout = "master",
 		["col.active_border"] = "#FFA900",
@@ -33,6 +33,11 @@ hl.config({
 	master = {
 		new_status = "master",
 		mfact = 0.60,
+	},
+	dwindle = {
+		preserve_split = true,
+		smart_split = false,
+		force_split = 2,
 	},
 	misc = {
 		force_default_wallpaper = 0,

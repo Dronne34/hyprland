@@ -1,9 +1,10 @@
 local mainMod = "ALT"
-local default_gaps = 6
+local default_gaps = 10
 local state_file = "/tmp/hypr_pertag_state.lua"
 
 -- Încarcă starea salvată anterior (ca să nu se piardă la reload / salvare în nvim)
 local pertag_gaps = {}
+local pertag_layouts = {}
 local f = loadfile(state_file)
 if f then
 	local ok, loaded = pcall(f)
@@ -72,8 +73,23 @@ hl.on("window.destroy", function()
 		end
 	end
 
+	local layout_reset = false
+	for ws_id, _ in pairs(pertag_layouts) do
+		if not occupied[ws_id] then
+			pertag_layouts[ws_id] = nil
+			hl.workspace_rule({
+				workspace = tostring(ws_id),
+				layout = "master",
+			})
+			layout_reset = true
+		end
+	end
+
 	if changed then
 		save_state()
+	end
+	if layout_reset then
+		hl.dispatch(hl.dsp.exec_cmd("pkill -RTMIN+9 waybar"))
 	end
 end)
 
@@ -124,15 +140,24 @@ hl.bind(mainMod .. " + SHIFT + equal", function()
 	apply_ws_gaps(ws.id)
 end)
 
--- ALT + M: comută între Master și Monocle doar pe workspace-ul curent
+-- ALT + M: comută între Master -> Dwindle (Fibonacci) -> Monocle pe workspace-ul curent
 hl.bind(mainMod .. " + M", function()
 	local ws = hl.get_active_workspace()
 	if not ws or ws.id <= 0 then
 		return
 	end
-	local next_layout = (ws.tiled_layout == "monocle") and "master" or "monocle"
+	local next_layout
+	if ws.tiled_layout == "master" then
+		next_layout = "dwindle"
+	elseif ws.tiled_layout == "dwindle" then
+		next_layout = "monocle"
+	else
+		next_layout = "master"
+	end
+	pertag_layouts[ws.id] = (next_layout ~= "master") and next_layout or nil
 	hl.workspace_rule({
 		workspace = tostring(ws.id),
 		layout = next_layout,
 	})
+	hl.dispatch(hl.dsp.exec_cmd("pkill -RTMIN+9 waybar"))
 end)

@@ -1,0 +1,128 @@
+* {
+  font-family: "JetBrainsMono Nerd Font", "Inter", sans-serif;
+  font-size: 14px;
+}
+
+.control-center {
+  background: rgba(24, 24, 37, 0.88);
+  border: 2px solid rgba(137, 180, 250, 0.5);
+  border-radius: 16px;
+  padding: 12px;
+  color: #cdd6f4;
+}
+
+.notification-row {
+  outline: none;
+  margin: 6px 0;
+}
+
+.notification {
+  background: #3A3B4C;
+  border: 1px solid rgba(180, 190, 254, 0.3);
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.notification-content {
+  padding: 4px;
+}
+
+.summary {
+  font-weight: bold;
+  font-size: 15px;
+  color: #89b4fa;
+}
+
+.body {
+  color: #bac2de;
+  margin-top: 4px;
+}
+
+.time {
+  font-size: 12px;
+  color: #a6adc8;
+}
+
+.close-button {
+  background: rgba(243, 139, 168, 0.2);
+  color: #f38ba8;
+  border-radius: 50%;
+  padding: 2px;
+}
+
+.close-button:hover {
+  background: #f38ba8;
+  color: #11111b;
+}
+
+.widget-title {
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.widget-title > button {
+  background: rgba(49, 50, 68, 0.8);
+  border: 1px solid rgba(137, 180, 250, 0.3);
+  border-radius: 10px;
+  padding: 4px 12px;
+  color: #cdd6f4;
+}
+
+.widget-title > button:hover {
+  background: #89b4fa;
+  color: #11111b;
+}
+
+.widget-dnd {
+  margin-bottom: 10px;
+  background: rgba(49, 50, 68, 0.5);
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+
+.widget-dnd > switch {
+  border-radius: 12px;
+  background: #45475a;
+}
+
+.widget-dnd > switch:checked {
+  background: #89b4fa;
+}
+
+.widget-volume {
+  background: rgba(49, 50, 68, 0.5);
+  padding: 8px 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.widget-volume scale trough {
+  background: #45475a;
+  border-radius: 8px;
+  min-height: 6px;
+}
+
+.widget-volume scale highlight {
+  background: #89b4fa;
+  border-radius: 8px;
+}
+
+.widget-mpris {
+  background: rgba(49, 50, 68, 0.5);
+  padding: 8px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+.swaync-client --reload-cssnotification progress {
+  background-color: #3A3B4C;
+  border-radius: 6px;
+  min-height: 6px;
+}
+
+.notification trough {
+  background-color: #2F3345;
+  border-radius: 6px;
+  min-height: 6px;
+}

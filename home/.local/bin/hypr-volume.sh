@@ -15,13 +15,14 @@ mute)
 esac
 
 if [ "$(pamixer --get-mute)" = "true" ]; then
-  dunstify -r 3456 -t 1500 -i audio-volume-muted \
-    -h string:bgcolor:#2B323A -h string:fgcolor:#FFFFFF -h string:frcolor:#ff5555 \
+  notify-send -e -u low -t 2000 -i audio-volume-muted \
+    -h string:x-canonical-private-synchronous:volume \
+    -h int:value:0 \
     "Volume: Muted"
 else
   vol=$(pamixer --get-volume)
-  dunstify -r 3456 -t 1500 -i audio-volume-high \
-    -h string:bgcolor:#2F3345 -h string:fgcolor:#FFFFFF -h string:frcolor:#009CFF \
+  notify-send -e -u low -t 2000 -i audio-volume-high \
+    -h string:x-canonical-private-synchronous:volume \
     -h int:value:"$vol" \
     "Volume: ${vol}%"
 fi

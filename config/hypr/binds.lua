@@ -2,7 +2,7 @@ local mainMod = "ALT"
 
 -- Aplicații și control sistem
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("pkill wofi || wofi --show drun"))
-hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("alacritty"))
+hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("alacritty --class Alacritty"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("alacritty -e nvim"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("killall waybar || waybar"))
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exit())
@@ -11,15 +11,129 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + Space", hl.dsp.window.float({ action = "toggle" }))
 
 -- Navigare și control Master-Stack (Stil DWM)
-hl.bind(mainMod .. " + J", hl.dsp.layout("cyclenext"))
-hl.bind(mainMod .. " + K", hl.dsp.layout("cycleprev"))
-hl.bind(mainMod .. " + H", hl.dsp.layout("mfact -0.05"))
-hl.bind(mainMod .. " + L", hl.dsp.layout("mfact +0.05"))
-hl.bind(mainMod .. " + Return", hl.dsp.layout("swapwithmaster"))
-hl.bind(mainMod .. " + I", hl.dsp.layout("addmaster"))
-hl.bind(mainMod .. " + O", hl.dsp.layout("removemaster"))
-hl.bind("SHIFT + Alt + H", hl.dsp.layout("swapwithmaster"))
-hl.bind("SHIFT + Alt + L", hl.dsp.layout("swapwithmaster"))
+local function cycle_ws_window(step, do_swap)
+	local ws = hl.get_active_workspace()
+	local active = hl.get_active_window()
+	if not ws then
+		return
+	end
+	local list = {}
+	for _, w in ipairs(hl.get_windows()) do
+		if w.workspace and w.workspace.id == ws.id then
+			table.insert(list, w)
+		end
+	end
+	if #list < 2 then
+		return
+	end
+	table.sort(list, function(a, b)
+		local ax = (a.at and (a.at.x or a.at[1])) or 0
+		local bx = (b.at and (b.at.x or b.at[1])) or 0
+		if math.abs(ax - bx) > 10 then
+			return ax < bx
+		end
+		local ay = (a.at and (a.at.y or a.at[2])) or 0
+		local by = (b.at and (b.at.y or b.at[2])) or 0
+		if math.abs(ay - by) > 10 then
+			return ay < by
+		end
+		return tostring(a.address) < tostring(b.address)
+	end)
+	local idx = 1
+	for i, w in ipairs(list) do
+		if active and (w == active or (w.address and w.address == active.address)) then
+			idx = i
+			break
+		end
+	end
+	local target = list[((idx - 1 + step) % #list) + 1]
+	if target then
+		if do_swap then
+			hl.dispatch(hl.dsp.window.swap({ target = target }))
+			hl.dispatch(hl.dsp.focus({ window = active }))
+		else
+			hl.dispatch(hl.dsp.focus({ window = target }))
+		end
+	end
+end
+
+hl.bind(mainMod .. " + J", function()
+	local ws = hl.get_active_workspace()
+	local layout = ws and (ws.tiled_layout or ws.tiledLayout)
+	if layout == "master" then
+		hl.dispatch(hl.dsp.layout("cyclenext"))
+	else
+		cycle_ws_window(1)
+	end
+end)
+hl.bind(mainMod .. " + K", function()
+	local ws = hl.get_active_workspace()
+	local layout = ws and (ws.tiled_layout or ws.tiledLayout)
+	if layout == "master" then
+		hl.dispatch(hl.dsp.layout("cycleprev"))
+	else
+		cycle_ws_window(-1)
+	end
+end)
+hl.bind(mainMod .. " + H", function()
+	local ws = hl.get_active_workspace()
+	local layout = ws and (ws.tiled_layout or ws.tiledLayout)
+	if layout == "master" then
+		hl.dispatch(hl.dsp.layout("mfact -0.05"))
+	elseif layout == "dwindle" then
+		hl.dispatch(hl.dsp.window.resize({ x = -40, y = 0, relative = true }))
+	end
+end)
+hl.bind(mainMod .. " + L", function()
+	local ws = hl.get_active_workspace()
+	local layout = ws and (ws.tiled_layout or ws.tiledLayout)
+	if layout == "master" then
+		hl.dispatch(hl.dsp.layout("mfact +0.05"))
+	elseif layout == "dwindle" then
+		hl.dispatch(hl.dsp.window.resize({ x = 40, y = 0, relative = true }))
+	end
+end)
+hl.bind(mainMod .. " + Return", function()
+	local ws = hl.get_active_workspace()
+	local layout = ws and (ws.tiled_layout or ws.tiledLayout)
+	if layout == "master" then
+		hl.dispatch(hl.dsp.layout("swapwithmaster"))
+	elseif layout == "dwindle" then
+		hl.dispatch(hl.dsp.layout("togglesplit"))
+	end
+end)
+hl.bind(mainMod .. " + I", function()
+	local ws = hl.get_active_workspace()
+	local layout = ws and (ws.tiled_layout or ws.tiledLayout)
+	if layout == "master" then
+		hl.dispatch(hl.dsp.layout("addmaster"))
+	end
+end)
+hl.bind(mainMod .. " + O", function()
+	local ws = hl.get_active_workspace()
+	local layout = ws and (ws.tiled_layout or ws.tiledLayout)
+	if layout == "master" then
+		hl.dispatch(hl.dsp.layout("removemaster"))
+	end
+end)
+hl.bind("SHIFT + Alt + H", function()
+	local ws = hl.get_active_workspace()
+	local layout = ws and (ws.tiled_layout or ws.tiledLayout)
+	if layout == "master" then
+		hl.dispatch(hl.dsp.layout("rollprev"))
+	else
+		cycle_ws_window(-1, true)
+	end
+end)
+hl.bind("SHIFT + Alt + L", function()
+	local ws = hl.get_active_workspace()
+	local layout = ws and (ws.tiled_layout or ws.tiledLayout)
+	if layout == "master" then
+		hl.dispatch(hl.dsp.layout("rollnext"))
+	else
+		cycle_ws_window(1, true)
+	end
+end)
 
 -- Schimbare spațiu de lucru (ALT + 1..6)
 for i = 1, 6 do
@@ -71,9 +185,18 @@ hl.bind(
 	{ locked = true, repeating = true }
 )
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("~/.local/bin/hypr-volume.sh mute"), { locked = true })
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl s 5%+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl s 5%-"), { locked = true, repeating = true })
 
+--Brightness
+hl.bind(
+	"XF86MonBrightnessUp",
+	hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/hypr-light.sh up"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86MonBrightnessDown",
+	hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/hypr-light.sh down"),
+	{ locked = true, repeating = true }
+)
 -- Mouse
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
@@ -86,7 +209,7 @@ hl.bind(
 	hl.dsp.exec_cmd("sh -c 'mkdir -p ~/Pictures && grim ~/Pictures/screenshot_$(date +%Y%m%d_%H%M%S).png'")
 )
 -- File managers, Browser & Utilitare
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("alacritty -e ranger"))
+-- hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("alacritty -e ranger"))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("thunar"))
 hl.bind(mainMod .. " + CTRL + F", hl.dsp.exec_cmd("brave"))
 hl.bind(mainMod .. " + CTRL + Y", hl.dsp.exec_cmd("st -n yazi -e yazi"))
@@ -111,3 +234,6 @@ hl.bind("XF86AudioStop", hl.dsp.exec_cmd("mpc -h 127.0.0.1 -p 6500 stop"), { loc
 hl.bind("F4", hl.dsp.exec_cmd("mpc -h 127.0.0.1 -p 6500 prev"), { locked = true })
 hl.bind("F5", hl.dsp.exec_cmd("mpc -h 127.0.0.1 -p 6500 toggle"), { locked = true })
 hl.bind("F6", hl.dsp.exec_cmd("mpc -h 127.0.0.1 -p 6500 next"), { locked = true })
+
+-- Afișează toate bind-urile într-o fereastră flotantă
+hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("/home/dell/.local/bin/hypr-binds.sh"))

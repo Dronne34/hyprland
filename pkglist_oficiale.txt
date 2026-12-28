@@ -163,6 +163,7 @@ socat
 sof-firmware
 sudo
 swaybg
+swaync
 system-config-printer
 tcpdump
 telegram-desktop
