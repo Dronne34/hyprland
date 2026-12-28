@@ -1,6 +1,6 @@
 
 * {
-    font-family: "Mononoki Nerd Font", "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
+    font-family: "Hack", "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
     font-size: 18.5px;
     font-weight: 600;
     border: none;
@@ -65,9 +65,13 @@ window#waybar {
 }
 
 /* Titlul ferestrei active */
-#window {
-    color: #eeeeee;
+window#waybar #window,
+window#waybar #window label {
+    color: #95C504;
     padding-left: 8px;
+    font-family: "Hack";
+    font-size: 16px;
+    font-weight: normal;
 }
 
 /* Culorile modulelor păstrate din tema ta */
