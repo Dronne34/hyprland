@@ -3,6 +3,10 @@
   font-size: 14px;
 }
 
+:root {
+  --notification-icon-size: 72px;
+}
+
 .control-center {
   background: rgba(24, 24, 37, 0.88);
   border: 2px solid rgba(137, 180, 250, 0.5);
@@ -14,34 +18,56 @@
 .notification-row {
   outline: none;
   margin: 6px 0;
+  padding: 0px;
 }
 
 .notification {
   background: #3A3B4C;
   border: 1px solid rgba(180, 190, 254, 0.3);
-  border-radius: 14px;
-  padding: 10px;
+  border-radius: 12px;
+  padding: 4px;
+  min-height: 0px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
 }
 
+.notification-default-action {
+  padding: 0px;
+  margin: 3px;
+  min-height: 3px;
+}
+
 .notification-content {
-  padding: 4px;
+  padding: 0px;
+  margin: 0px;
+  min-height: 0px;
+}
+
+.notification-content .image {
+  border-radius: 10px;
+  margin: 0px 10px 0px 0px;
+  min-width: 72px;
+  min-height: 72px;
 }
 
 .summary {
   font-weight: bold;
   font-size: 15px;
   color: #89b4fa;
+  margin: 0px;
+  padding: 0px;
 }
 
 .body {
   color: #bac2de;
-  margin-top: 4px;
+  margin-top: 2px;
+  padding: 0px;
 }
 
 .time {
-  font-size: 12px;
+  font-size: 11px;
   color: #a6adc8;
+  margin: 0px;
+  padding: 0px;
 }
 
 .close-button {
@@ -49,6 +75,7 @@
   color: #f38ba8;
   border-radius: 50%;
   padding: 2px;
+  margin: 2px;
 }
 
 .close-button:hover {
@@ -115,8 +142,9 @@
   border-radius: 12px;
   margin-bottom: 10px;
 }
-.swaync-client --reload-cssnotification progress {
-  background-color: #3A3B4C;
+
+.notification progress {
+  background-color: #89b4fa;
   border-radius: 6px;
   min-height: 6px;
 }
@@ -125,4 +153,42 @@
   background-color: #2F3345;
   border-radius: 6px;
   min-height: 6px;
+}
+
+/* --- STIL SEPARAT PENTRU VOLUM --- */
+.floating-notifications .notification-row.volume,
+.floating-notifications .notification-row.volume .notification-background,
+.floating-notifications .notification-row.volume .notification-background .notification {
+  min-width: 210px;
+  max-width: 210px;
+  background: #24273a;
+  border: 1px solid #a6e3a1;
+  padding: 8px 12px;
+}
+
+.floating-notifications .notification-row.volume .summary {
+  color: #a6e3a1;
+}
+
+.floating-notifications .notification-row.volume progress {
+  background-color: #a6e3a1;
+}
+
+/* --- STIL SEPARAT PENTRU LUMINOZITATE (BRIGHTNESS) --- */
+.floating-notifications .notification-row.brightness,
+.floating-notifications .notification-row.brightness .notification-background,
+.floating-notifications .notification-row.brightness .notification-background .notification {
+  min-width: 220px;
+  max-width: 220px;
+  background: #24273a;
+  border: 1px solid #f9e2af;
+  padding: 8px 12px;
+}
+
+.floating-notifications .notification-row.brightness .summary {
+  color: #f9e2af;
+}
+
+.floating-notifications .notification-row.brightness progress {
+  background-color: #f9e2af;
 }
