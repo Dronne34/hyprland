@@ -1,5 +1,5 @@
 local mainMod = "ALT"
-local default_gaps = 10
+-- local default_gaps = 10
 local state_file = "/tmp/hypr_pertag_state.lua"
 
 -- Încarcă starea salvată anterior (ca să nu se piardă la reload / salvare în nvim)
