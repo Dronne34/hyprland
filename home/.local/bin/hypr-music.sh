@@ -2,7 +2,7 @@
 
 MUSIC_DIR="${HOME}/Music"
 TMP_COVER_PATH="/tmp/ncmpcpp_cover-${USER}.jpg"
-TMP_SONG="/tmp/current-song"
+TMP_RAW_COVER="/tmp/ncmpcpp_raw-${USER}"
 CHECK_EXIFTOOL=$(command -v exiftool)
 
 # Exit if $USER is in TTY
@@ -21,28 +21,32 @@ if [ -z "$current_title" ]; then
   current_artist='Unknown Artist'
 fi
 
-# Extract album cover
+# Taie titlul și artistul dacă depășesc 26 de caractere (previne lățirea chenarului)
+MAX_LEN=18
+if [ ${#current_title} -gt $MAX_LEN ]; then
+  current_title="${current_title:0:$MAX_LEN}..."
+fi
+
+if [ ${#current_artist} -gt $MAX_LEN ]; then
+  current_artist="${current_artist:0:$MAX_LEN}..."
+fi
+
+# Extract and resize album cover to 128x128
+SONG="$MUSIC_DIR/$(mpc --host=localhost --port=6500 --format "%file%" current)"
+
 if [ -n "$CHECK_EXIFTOOL" ]; then
-  SONG="$MUSIC_DIR/$(mpc --host=localhost --port=6500 --format "%file%" current)"
   PICTURE_TAG="-Picture"
+  [[ "$SONG" = *".m4a" ]] && PICTURE_TAG="-CoverArt"
 
-  if [[ "$SONG" = *".m4a" ]]; then
-    PICTURE_TAG="-CoverArt"
+  exiftool -b "$PICTURE_TAG" "$SONG" > "$TMP_RAW_COVER" 2>/dev/null
+  if [ -s "$TMP_RAW_COVER" ]; then
+    ffmpeg -y -i "$TMP_RAW_COVER" -vf "scale=128:128:force_original_aspect_ratio=decrease,pad=128:128:(ow-iw)/2:(oh-ih)/2" "$TMP_COVER_PATH" -loglevel error
+    rm -f "$TMP_RAW_COVER"
+  else
+    rm -f "$TMP_COVER_PATH"
   fi
-
-  exiftool -b "$PICTURE_TAG" "$SONG" > "$TMP_COVER_PATH" 2>/dev/null
 else
-  cp "$MUSIC_DIR/$(mpc --host=localhost --port=6500 --format %file% current)" "$TMP_SONG"
-
-  ffmpeg \
-    -hide_banner \
-    -loglevel 0 \
-    -y \
-    -i "$TMP_SONG" \
-    -vf scale=300:-1 \
-    "$TMP_COVER_PATH" > /dev/null 2>&1
-
-  rm -f "$TMP_SONG"
+  ffmpeg -y -i "$SONG" -an -vf "scale=128:128:force_original_aspect_ratio=decrease,pad=128:128:(ow-iw)/2:(oh-ih)/2" "$TMP_COVER_PATH" -loglevel error
 fi
 
 # Check if image is valid
