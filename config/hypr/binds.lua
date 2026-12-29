@@ -152,7 +152,7 @@ hl.bind("CTRL + ALT + Q", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/wofi/po
 -- Alacritty float & Wallpaper aleatoriu
 hl.bind("ALT + Y", hl.dsp.exec_cmd("alacritty --class alacritty-float"))
 hl.bind("ALT + W", hl.dsp.exec_cmd("~/.local/bin/hypr-random.sh"))
-hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("~/.local/bin/hypr-random.sh"))
+-- hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("~/.local/bin/hypr-random.sh"))
 
 -- Control dinamic Opacitate
 local current_opacity = 0.90
