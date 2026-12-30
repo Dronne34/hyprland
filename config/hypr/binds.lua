@@ -152,7 +152,7 @@ hl.bind("CTRL + ALT + Q", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/wofi/po
 -- Alacritty float & Wallpaper aleatoriu
 hl.bind("ALT + Y", hl.dsp.exec_cmd("alacritty --class alacritty-float"))
 hl.bind("ALT + W", hl.dsp.exec_cmd("~/.local/bin/hypr-random.sh"))
--- hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("~/.local/bin/hypr-random.sh"))
+hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("~/.local/bin/hypr-random.sh"))
 
 -- Control dinamic Opacitate
 local current_opacity = 0.90
@@ -237,3 +237,4 @@ hl.bind("F6", hl.dsp.exec_cmd("mpc -h 127.0.0.1 -p 6500 next"), { locked = true 
 
 -- Afișează toate bind-urile într-o fereastră flotantă
 hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("/home/dell/.local/bin/hypr-binds.sh"))
+hl.bind("CTRL + ALT + U", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/hypr-palette.sh"))
