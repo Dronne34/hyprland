@@ -22,13 +22,14 @@
 }
 
 .notification {
-  background: #3A3B4C;
+  background: rgba(58, 59, 76, 0.7);
   border: 1px solid rgba(180, 190, 254, 0.3);
   border-radius: 12px;
   padding: 4px;
   min-height: 0px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
 }
+
 
 .notification-default-action {
   padding: 0px;
@@ -52,13 +53,13 @@
 .summary {
   font-weight: bold;
   font-size: 15px;
-  color: #89b4fa;
+  color: #9ece6a;
   margin: 0px;
   padding: 0px;
 }
 
 .body {
-  color: #bac2de;
+  color: #eceff4;
   margin-top: 2px;
   padding: 0px;
 }
@@ -161,7 +162,7 @@
 .floating-notifications .notification-row.volume .notification-background .notification {
   min-width: 210px;
   max-width: 210px;
-  background: #24273a;
+  background: rgba(36, 39, 58, 0.7);
   border: 1px solid #a6e3a1;
   padding: 8px 12px;
 }
@@ -180,7 +181,7 @@
 .floating-notifications .notification-row.brightness .notification-background .notification {
   min-width: 220px;
   max-width: 220px;
-  background: #24273a;
+  background: rgba(36, 39, 58, 0.7);
   border: 1px solid #f9e2af;
   padding: 8px 12px;
 }
