@@ -1,27 +1,51 @@
 #!/usr/bin/env bash
 
+# Asigură accesul la serverul de notificări (SwayNC) chiar dacă scriptul rulează din fundal fără terminal
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=${XDG_RUNTIME_DIR}/bus}"
+
+# Folosește flock pentru a evita suprapunerea fără ca scriptul să se omoare singur
+LOCK_FILE="/tmp/ncmpcpp_notify-${USER}.lock"
+exec 9>"$LOCK_FILE"
+if ! flock -n 9; then
+  exit 0
+fi
+
 MUSIC_DIR="${HOME}/Music"
 TMP_COVER_PATH="/tmp/ncmpcpp_cover-${USER}.jpg"
 TMP_RAW_COVER="/tmp/ncmpcpp_raw-${USER}"
+LAST_SONG_FILE="/tmp/ncmpcpp_last_song-${USER}"
 CHECK_EXIFTOOL=$(command -v exiftool)
 
-# Exit if $USER is in TTY
-if [ "$TERM" = "linux" ]; then
-  exit 1
+# Mică întârziere (150ms) pentru a lăsa MPD să stabilizeze melodia la apăsări rapide
+sleep 0.15
+
+# Citește toate datele dintr-o singură interogare MPD
+IFS=$'\t' read -r current_file current_title current_artist <<< "$(mpc --host=localhost --port=6500 --format "%file%\t%title%\t%artist%" current | tr -d '"')"
+status=$(mpc --host=localhost --port=6500 status | sed -n '2p' | awk '{print $1}')
+
+# Oprește scriptul dacă playerul nu redă activ (ex: pauză, stop sau playlist golit)
+if [ "$status" != "[playing]" ] || [ -z "$current_file" ]; then
+  if [ -z "$status" ]; then
+    rm -f "$LAST_SONG_FILE"
+  fi
+  exit 0
 fi
 
-current_title="$(mpc --host=localhost --port=6500 -f %title% current | tr -d '"')"
-current_artist="$(mpc --host=localhost --port=6500 -f %artist% current | tr -d '"')"
+# Verifică dacă melodia curentă este aceeași cu ultima notificată (evită notificarea la resume)
+if [ -f "$LAST_SONG_FILE" ] && [ "$(cat "$LAST_SONG_FILE")" = "$current_file" ]; then
+  exit 0
+fi
+echo "$current_file" > "$LAST_SONG_FILE"
 
 # Remove file extension name if title is empty
 if [ -z "$current_title" ]; then
-  file_name="$(mpc --host=localhost --port=6500 -f %file% current | tr -d '"')"
-  file_name=${file_name::"-4"}
+  file_name="${current_file%.*}"
   current_title="${file_name}"
   current_artist='Unknown Artist'
 fi
 
-# Taie titlul și artistul dacă depășesc 26 de caractere (previne lățirea chenarului)
+# Taie titlul și artistul dacă depășesc 18 caractere (previne lățirea chenarului)
 MAX_LEN=18
 if [ ${#current_title} -gt $MAX_LEN ]; then
   current_title="${current_title:0:$MAX_LEN}..."
@@ -32,7 +56,7 @@ if [ ${#current_artist} -gt $MAX_LEN ]; then
 fi
 
 # Extract and resize album cover to 128x128
-SONG="$MUSIC_DIR/$(mpc --host=localhost --port=6500 --format "%file%" current)"
+SONG="$MUSIC_DIR/$current_file"
 
 if [ -n "$CHECK_EXIFTOOL" ]; then
   PICTURE_TAG="-Picture"
@@ -60,7 +84,7 @@ if [[ "$img_data" = *"insufficient"* ]] || [ ! -s "$TMP_COVER_PATH" ]; then
 fi
 
 # Send synchronous notification to SwayNC
-notify-send -e -u normal -t 3000 \
+notify-send -e -u normal -t 5000 \
   --app-name="ncmpcpp" \
   -h string:x-canonical-private-synchronous:music \
   -i "$TMP_COVER_PATH" \
