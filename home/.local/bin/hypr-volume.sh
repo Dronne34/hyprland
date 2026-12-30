@@ -15,19 +15,18 @@ mute)
 esac
 
 if [ "$(pamixer --get-mute)" = "true" ]; then
-  notify-send -e -u low -t 2000 \
+  notify-send -e -u low -t 5000 \
     --app-name="volume" \
     -h string:x-canonical-private-synchronous:volume \
     -h int:value:0 \
     "🔇  Volume: Muted"
 else
   vol=$(pamixer --get-volume)
-  notify-send -e -u low -t 2000 \
+  notify-send -e -u low -t 5000 \
     --app-name="volume" \
     -h string:x-canonical-private-synchronous:volume \
     -h int:value:"$vol" \
     "🔊  Volume: ${vol}%"
 fi
-
 
 canberra-gtk-play -i audio-volume-change -d "changeVolume" 2>/dev/null &
