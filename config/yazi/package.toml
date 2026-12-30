@@ -13,6 +13,11 @@ use = "h-hg/yamb"
 rev = "971b858"
 hash = "da4534745930e827a44d4585bbd965eb"
 
+[[plugin.deps]]
+use = "yazi-rs/plugins:full-border"
+rev = "67cefda"
+hash = "17ebde15c4349f90aedbc45984b98db2"
+
 [[flavor.deps]]
 use = "yazi-rs/flavors:catppuccin-mocha"
 rev = "4c8d706"
