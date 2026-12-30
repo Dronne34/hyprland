@@ -4,8 +4,17 @@
     "height": 30,
     "spacing": 0,
 
-    "modules-left": ["hyprland/workspaces", "hyprland/window"],
-    "modules-center": ["clock"],
+    "modules-left": [
+        "hyprland/workspaces",
+        "custom/layout",
+        "hyprland/window"
+    ],
+
+    "modules-center": [
+        "clock",
+        "mpd"
+    ],
+
     "modules-right": [
         "custom/updates",
         "pulseaudio",
@@ -14,6 +23,22 @@
         "battery",
         "tray"
     ],
+"mpd": {
+    "format": "<span size='15000'>{stateIcon}</span>  {artist} - {title}",
+    "format-paused": "<span size='15000'>{stateIcon}</span>  <i>{artist} - {title}</i>",
+    "format-disconnected": "",
+    "format-stopped": "",
+    "max-length": 40,
+    "unknown-tag": "N/A",
+    "state-icons": {
+        "paused": "",
+        "playing": ""
+    },
+    "tooltip-format": "{artist} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S})",
+    "on-click": "mpc toggle",
+    "on-click-right": "mpc next",
+    "on-click-middle": "mpc prev"
+},
 
     "hyprland/workspaces": {
         "format": "{name}",
@@ -31,7 +56,7 @@
     },
 
     "clock": {
-        "format": "<span size='15000'>\udb82\udd54</span>  {:%H:%M  •  %d %b}",
+        "format": "<span size='15000'>\udb82\udd54</span>  {:%H:%M • %d %b}",
         "tooltip-format": "<tt>{calendar}</tt>"
     },
 
@@ -75,6 +100,13 @@
         "interval": 3600,
         "on-click": "alacritty --class alacritty-float -e sudo pacman -Syu && pkill -RTMIN+8 waybar",
         "signal": 8
+    },
+
+    "custom/layout": {
+        "exec": "~/.local/bin/waybar-layout.sh",
+        "return-type": "json",
+        "format": "{}",
+        "interval": 1,
+        "signal": 9
     }
 }
-
