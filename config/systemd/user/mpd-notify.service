@@ -1,0 +1,12 @@
+[Unit]
+Description=MPD Song Change Notification
+After=mpd.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/env bash -c 'mpc --host=localhost --port=6500 idleloop player | while read -r event; do ~/.local/bin/hypr-music.sh; done'
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
