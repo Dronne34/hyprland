@@ -21,7 +21,7 @@ CHECK_EXIFTOOL=$(command -v exiftool)
 sleep 0.15
 
 # Citește toate datele dintr-o singură interogare MPD
-IFS=$'\t' read -r current_file current_title current_artist <<< "$(mpc --host=localhost --port=6500 --format "%file%\t%title%\t%artist%" current | tr -d '"')"
+IFS=$'\t' read -r current_file current_title current_artist <<<"$(mpc --host=localhost --port=6500 --format "%file%\t%title%\t%artist%" current | tr -d '"')"
 status=$(mpc --host=localhost --port=6500 status | sed -n '2p' | awk '{print $1}')
 
 # Oprește scriptul dacă playerul nu redă activ (ex: pauză, stop sau playlist golit)
@@ -36,7 +36,7 @@ fi
 if [ -f "$LAST_SONG_FILE" ] && [ "$(cat "$LAST_SONG_FILE")" = "$current_file" ]; then
   exit 0
 fi
-echo "$current_file" > "$LAST_SONG_FILE"
+echo "$current_file" >"$LAST_SONG_FILE"
 
 # Remove file extension name if title is empty
 if [ -z "$current_title" ]; then
@@ -46,7 +46,7 @@ if [ -z "$current_title" ]; then
 fi
 
 # Taie titlul și artistul dacă depășesc 18 caractere (previne lățirea chenarului)
-MAX_LEN=18
+MAX_LEN=25
 if [ ${#current_title} -gt $MAX_LEN ]; then
   current_title="${current_title:0:$MAX_LEN}..."
 fi
@@ -62,7 +62,7 @@ if [ -n "$CHECK_EXIFTOOL" ]; then
   PICTURE_TAG="-Picture"
   [[ "$SONG" = *".m4a" ]] && PICTURE_TAG="-CoverArt"
 
-  exiftool -b "$PICTURE_TAG" "$SONG" > "$TMP_RAW_COVER" 2>/dev/null
+  exiftool -b "$PICTURE_TAG" "$SONG" >"$TMP_RAW_COVER" 2>/dev/null
   if [ -s "$TMP_RAW_COVER" ]; then
     ffmpeg -y -i "$TMP_RAW_COVER" -vf "scale=128:128:force_original_aspect_ratio=decrease,pad=128:128:(ow-iw)/2:(oh-ih)/2" "$TMP_COVER_PATH" -loglevel error
     rm -f "$TMP_RAW_COVER"
