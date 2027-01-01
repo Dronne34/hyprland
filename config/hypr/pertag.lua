@@ -1,5 +1,5 @@
 local mainMod = "ALT"
--- local default_gaps = 10
+local default_gaps = 6
 local state_file = "/tmp/hypr_pertag_state.lua"
 
 -- Încarcă starea salvată anterior (ca să nu se piardă la reload / salvare în nvim)
@@ -20,7 +20,14 @@ local function save_state()
 	end
 	file:write("return {\n")
 	for ws_id, st in pairs(pertag_gaps) do
-		file:write(string.format("\t[%d] = { val = %d, enabled = %s },\n", ws_id, st.val, tostring(st.enabled)))
+		file:write(
+			string.format(
+				"\t[%d] = { val = %d, enabled = %s },\n",
+				tonumber(ws_id) or 0,
+				tonumber(st.val) or 0,
+				tostring(st.enabled)
+			)
+		)
 	end
 	file:write("}\n")
 	file:close()

@@ -147,7 +147,7 @@ hl.bind("ALT + SHIFT + Tab", hl.dsp.focus({ workspace = "e-1" }))
 
 -- Blocare ecran & Power Menu
 hl.bind(mainMod .. " + CTRL + L", hl.dsp.exec_cmd("hyprlock"))
-hl.bind("CTRL + ALT + Q", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/wofi/powermenu.sh"))
+hl.bind("CTRL + ALT + Q", hl.dsp.exec_cmd("~/.local/bin/hypr-power.sh"))
 
 -- Alacritty float & Wallpaper aleatoriu
 hl.bind("ALT + Y", hl.dsp.exec_cmd("alacritty --class alacritty-float"))
@@ -236,5 +236,7 @@ hl.bind("F5", hl.dsp.exec_cmd("mpc -h 127.0.0.1 -p 6500 toggle"), { locked = tru
 hl.bind("F6", hl.dsp.exec_cmd("mpc -h 127.0.0.1 -p 6500 next"), { locked = true })
 
 -- Afișează toate bind-urile într-o fereastră flotantă
-hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("/home/dell/.local/bin/hypr-binds.sh"))
-hl.bind("CTRL + ALT + U", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/hypr-palette.sh"))
+hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("~/.local/bin/hypr-binds.sh"))
+hl.bind("CTRL + ALT + E", hl.dsp.exec_cmd("~/.local/bin/hypr-emoji.sh"))
+hl.bind("CTRL + ALT + U", hl.dsp.exec_cmd("~/.local/bin/hypr-palette.sh"))
+hl.bind("SUPER + L", hl.dsp.exec_cmd("systemctl suspend"))
