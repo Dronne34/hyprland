@@ -78,6 +78,7 @@ libadwaita
 libdvdcss
 libfido2
 libgsf
+libinput-tools
 libopenraw
 libpwquality
 libusb-compat
