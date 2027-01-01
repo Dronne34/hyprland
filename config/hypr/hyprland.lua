@@ -21,3 +21,12 @@ require("rules")
 require("float")
 require("pertag")
 require("binds")
+
+--4. TOUCHPAD
+hl.config({
+	input = {
+		touchpad = {
+			disable_while_typing = true,
+		},
+	},
+})
