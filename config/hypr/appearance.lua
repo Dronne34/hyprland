@@ -9,8 +9,8 @@ hl.config({
 		},
 	},
 	general = {
-		gaps_in = 10,
-		gaps_out = 10,
+		gaps_in = 6,
+		gaps_out = 6,
 		border_size = 1,
 		layout = "master",
 		["col.active_border"] = "#FFA900",
@@ -18,8 +18,8 @@ hl.config({
 	},
 	decoration = {
 		rounding = 8,
-		active_opacity = 0.95,
-		inactive_opacity = 0.90,
+		active_opacity = 0.90,
+		inactive_opacity = 0.85,
 		blur = {
 			enabled = false,
 		},
