@@ -16,6 +16,9 @@
     ],
 
     "modules-right": [
+        "custom/git",
+        "custom/weather",
+        "custom/mail",
         "custom/updates",
         "pulseaudio",
         "backlight",
@@ -23,12 +26,20 @@
         "battery",
         "tray"
     ],
+
+"custom/mail": {
+    "exec": "python $HOME/.local/bin/hypr-mail.py",
+    "return-type": "json",
+    "interval": 60,
+    "on-click": "xdg-open https://mail.google.com/mail/u/0/#inbox"
+},
+
 "mpd": {
-    "format": "<span size='15000'>{stateIcon}</span>  {artist} - {title}",
+    "format": "<span size='15000'>{stateIcon}</span> {artist} - {title}",
     "format-paused": "<span size='15000'>{stateIcon}</span>  <i>{artist} - {title}</i>",
     "format-disconnected": "",
     "format-stopped": "",
-    "max-length": 40,
+    "max-length": 30,
     "unknown-tag": "N/A",
     "state-icons": {
         "paused": "",
@@ -56,13 +67,13 @@
     },
 
     "clock": {
-        "format": "<span size='15000'>\udb82\udd54</span>  {:%H:%M • %d %b}",
+        "format": "<span size='15000'>\udb82\udd54</span> {:%H:%M • %d %b}",
         "tooltip-format": "<tt>{calendar}</tt>"
     },
 
     "pulseaudio": {
-        "format": "<span size='15000'>{icon}</span>  {volume}%",
-        "format-muted": "<span size='15000'>\udb81\udf5f</span>  Mut",
+        "format": "<span size='15000'>{icon}</span> {volume}%",
+        "format-muted": "<span size='15000'>\udb81\udf5f</span> Mut",
         "format-icons": {
             "default": ["\udb81\udd7f", "\udb81\udd80", "\udb81\udd7e"]
         },
@@ -71,20 +82,20 @@
     },
 
     "backlight": {
-        "format": "<span size='15000'>\udb80\udce0</span>  {percent}%"
+        "format": "<span size='15000'>\udb80\udce0</span> {percent}%"
     },
 
     "network": {
-        "format-wifi": "<span size='15000'>\udb82\udd28</span>  {essid}",
-        "format-ethernet": "<span size='15000'>\udb80\ude00</span>  Cablu",
-        "format-disconnected": "<span size='15000'>\udb82\udd2d</span>  Offline",
+        "format-wifi": "<span size='15000'>\udb82\udd28</span> {essid}",
+        "format-ethernet": "<span size='15000'>\udb80\ude00</span> Cablu",
+        "format-disconnected": "<span size='20000'>\udb82\udd2d</span> Offline",
         "tooltip-format": "{ipaddr}/{cidr}"
     },
 
     "battery": {
         "states": { "warning": 30, "critical": 15 },
-        "format": "<span size='15000'>{icon}</span>  {capacity}%",
-        "format-charging": "<span size='15000'>\udb80\udc84</span>  {capacity}%",
+        "format": "<span size='15000'>{icon}</span> {capacity}%",
+        "format-charging": "<span size='15000'>\udb80\udc84</span> {capacity}%",
         "format-icons": ["\udb80\udc7a", "\udb80\udc7c", "\udb80\udc7e", "\udb80\udc80", "\udb80\udc79"]
     },
 
@@ -94,7 +105,7 @@
     },
 
     "custom/updates": {
-        "format": "<span size='15000'>\udb81\udeb0</span>  {}",
+        "format": "<span size='15000'>\udb81\udeb0</span> {}",
         "return-type": "json",
         "exec": "~/.config/waybar/updates.sh",
         "interval": 3600,
@@ -102,6 +113,21 @@
         "signal": 8
     },
 
+    "custom/git": {
+        "exec": "$HOME/.local/bin/hypr-git.sh",
+        "return-type": "json",
+        "interval": 15,
+        "format": "{}",
+        "tooltip": true,
+        "on-click": "sh -c 'cd ~/Github && st'"
+    },
+
+    "custom/weather": {
+        "exec": "python $HOME/.local/bin/hypr-weather.py",
+        "return-type": "json",
+        "interval": 1800,
+        "on-click": "xdg-open https://ventusky.com"
+    },
     "custom/layout": {
         "exec": "~/.local/bin/waybar-layout.sh",
         "return-type": "json",
@@ -110,3 +136,5 @@
         "signal": 9
     }
 }
+
+
