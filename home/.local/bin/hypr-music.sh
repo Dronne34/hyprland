@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+export LC_ALL=C.UTF-8
+export LANG=C.UTF-8
+
 # Asigură accesul la serverul de notificări (SwayNC) chiar dacă scriptul rulează din fundal fără terminal
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=${XDG_RUNTIME_DIR}/bus}"
@@ -20,8 +23,9 @@ CHECK_EXIFTOOL=$(command -v exiftool)
 # Mică întârziere (150ms) pentru a lăsa MPD să stabilizeze melodia la apăsări rapide
 sleep 0.15
 
-# Citește toate datele dintr-o singură interogare MPD
-IFS=$'\t' read -r current_file current_title current_artist <<<"$(mpc --host=localhost --port=6500 --format "%file%\t%title%\t%artist%" current | tr -d '"')"
+# Citește numele fișierului și artistul din MPD
+current_file=$(mpc --host=localhost --port=6500 --format "%file%" current)
+current_artist=$(mpc --host=localhost --port=6500 --format "%artist%" current | tr -d '"' | tr -cd '[:print:]')
 status=$(mpc --host=localhost --port=6500 status | sed -n '2p' | awk '{print $1}')
 
 # Oprește scriptul dacă playerul nu redă activ (ex: pauză, stop sau playlist golit)
@@ -38,21 +42,25 @@ if [ -f "$LAST_SONG_FILE" ] && [ "$(cat "$LAST_SONG_FILE")" = "$current_file" ];
 fi
 echo "$current_file" >"$LAST_SONG_FILE"
 
-# Remove file extension name if title is empty
-if [ -z "$current_title" ]; then
-  file_name="${current_file%.*}"
-  current_title="${file_name}"
-  current_artist='Unknown Artist'
+# Folosește numele fișierului (fără folder și fără extensie) ca titlu curat
+base_name="$(basename "$current_file")"
+current_title="${base_name%.*}"
+
+# Elimină eventualele spații de la început
+current_title="${current_title#"${current_title%%[![:space:]]*}"}"
+current_artist="${current_artist#"${current_artist%%[![:space:]]*}"}"
+
+[ -z "$current_artist" ] && current_artist="Now Playing"
+
+# Taie titlul și artistul
+MAX_TITLE_LEN=18
+if [ ${#current_title} -gt $MAX_TITLE_LEN ]; then
+  current_title="$(printf '%s' "$current_title" | cut -c 1-$MAX_TITLE_LEN)..."
 fi
 
-# Taie titlul și artistul dacă depășesc 18 caractere (previne lățirea chenarului)
-MAX_LEN=25
-if [ ${#current_title} -gt $MAX_LEN ]; then
-  current_title="${current_title:0:$MAX_LEN}..."
-fi
-
-if [ ${#current_artist} -gt $MAX_LEN ]; then
-  current_artist="${current_artist:0:$MAX_LEN}..."
+MAX_ARTIST_LEN=24
+if [ ${#current_artist} -gt $MAX_ARTIST_LEN ]; then
+  current_artist="$(printf '%s' "$current_artist" | cut -c 1-$MAX_ARTIST_LEN)..."
 fi
 
 # Extract and resize album cover to 128x128
