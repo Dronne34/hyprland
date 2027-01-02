@@ -53,7 +53,7 @@ current_artist="${current_artist#"${current_artist%%[![:space:]]*}"}"
 [ -z "$current_artist" ] && current_artist="Now Playing"
 
 # Taie titlul și artistul
-MAX_TITLE_LEN=18
+MAX_TITLE_LEN=
 if [ ${#current_title} -gt $MAX_TITLE_LEN ]; then
   current_title="$(printf '%s' "$current_title" | cut -c 1-$MAX_TITLE_LEN)..."
 fi
@@ -67,7 +67,7 @@ fi
 SONG="$MUSIC_DIR/$current_file"
 
 if [ -n "$CHECK_EXIFTOOL" ]; then
-  PICTURE_TAG="-Picture"
+  PICTURE_TAG="-Picture"24
   [[ "$SONG" = *".m4a" ]] && PICTURE_TAG="-CoverArt"
 
   exiftool -b "$PICTURE_TAG" "$SONG" >"$TMP_RAW_COVER" 2>/dev/null
