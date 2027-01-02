@@ -10,7 +10,7 @@ import time
 
 IMAP_SERVER = "imap." + "gmail.com"
 EMAIL = "@gmail.com"
-PASSWORD = ""
+PASSWORD = "****"
 STATE_FILE = "/tmp/hypr_mail_count"
 SOUND_FILE = "/usr/share/sounds/freedesktop/stereo/complete.oga"
 ICON_FILE = os.path.expanduser("~/.local/share/icons/gmail.png")
