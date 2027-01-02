@@ -82,8 +82,8 @@ SELECTED=$(printf "%b" "$MENU" | wofi --dmenu \
   --insensitive \
   --single-click \
   --columns 2 \
-  --width 950 \
-  --height 550 \
+  --width 1100 \
+  --height 650 \
   --prompt "Alege culoarea (HEX / RGBA)...")
 
 # 2. Meniul secundar de format (HEX / RGBA 80% / RGBA 100%) tot cu un singur click

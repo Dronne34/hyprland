@@ -22,7 +22,7 @@ if [ ! -s "$CACHE_FILE" ] || [ "$EMOJI_SRC" -nt "$CACHE_FILE" ] || { [ -f "$KAOM
 fi
 
 # Deschide meniul wofi
-CHOSEN=$(wofi --dmenu --prompt "Emoji:" --insensitive --width 950 --height 550 <"$CACHE_FILE")
+CHOSEN=$(wofi --dmenu --prompt "Emoji:" --insensitive --width 1100 --height 650 <"$CACHE_FILE")
 [ -z "$CHOSEN" ] && exit 0
 
 # Extrage simbolul curat

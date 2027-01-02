@@ -53,7 +53,7 @@ current_artist="${current_artist#"${current_artist%%[![:space:]]*}"}"
 [ -z "$current_artist" ] && current_artist="Now Playing"
 
 # Taie titlul și artistul
-MAX_TITLE_LEN=
+MAX_TITLE_LEN=24
 if [ ${#current_title} -gt $MAX_TITLE_LEN ]; then
   current_title="$(printf '%s' "$current_title" | cut -c 1-$MAX_TITLE_LEN)..."
 fi
@@ -63,37 +63,37 @@ if [ ${#current_artist} -gt $MAX_ARTIST_LEN ]; then
   current_artist="$(printf '%s' "$current_artist" | cut -c 1-$MAX_ARTIST_LEN)..."
 fi
 
+# Curăță obligatoriu coperțile vechi înainte de a extrage una nouă
+rm -f "$TMP_COVER_PATH" "$TMP_RAW_COVER"
+
 # Extract and resize album cover to 128x128
 SONG="$MUSIC_DIR/$current_file"
 
 if [ -n "$CHECK_EXIFTOOL" ]; then
-  PICTURE_TAG="-Picture"24
+  PICTURE_TAG="-Picture"
   [[ "$SONG" = *".m4a" ]] && PICTURE_TAG="-CoverArt"
 
   exiftool -b "$PICTURE_TAG" "$SONG" >"$TMP_RAW_COVER" 2>/dev/null
   if [ -s "$TMP_RAW_COVER" ]; then
     ffmpeg -y -i "$TMP_RAW_COVER" -vf "scale=128:128:force_original_aspect_ratio=decrease,pad=128:128:(ow-iw)/2:(oh-ih)/2" "$TMP_COVER_PATH" -loglevel error
-    rm -f "$TMP_RAW_COVER"
-  else
-    rm -f "$TMP_COVER_PATH"
   fi
+  rm -f "$TMP_RAW_COVER"
 else
   ffmpeg -y -i "$SONG" -an -vf "scale=128:128:force_original_aspect_ratio=decrease,pad=128:128:(ow-iw)/2:(oh-ih)/2" "$TMP_COVER_PATH" -loglevel error
 fi
 
-# Check if image is valid
-img_data=$(identify "$TMP_COVER_PATH" 2>&1)
-if [[ "$img_data" = *"insufficient"* ]] || [ ! -s "$TMP_COVER_PATH" ]; then
-  if [ -f "${XDG_DATA_HOME:-$HOME/.local/share}/icons/vinyl.svg" ]; then
-    TMP_COVER_PATH="${XDG_DATA_HOME:-$HOME/.local/share}/icons/vinyl.svg"
-  else
-    TMP_COVER_PATH="audio-x-generic"
-  fi
+# Verifică dacă imaginea a fost creată și este validă
+if [ -s "$TMP_COVER_PATH" ] && identify "$TMP_COVER_PATH" >/dev/null 2>&1; then
+  ICON_PATH="$TMP_COVER_PATH"
+elif [ -f "${XDG_DATA_HOME:-$HOME/.local/share}/icons/vinyl.svg" ]; then
+  ICON_PATH="${XDG_DATA_HOME:-$HOME/.local/share}/icons/vinyl.svg"
+else
+  ICON_PATH="audio-x-generic"
 fi
 
 # Send synchronous notification to SwayNC
 notify-send -e -u normal -t 5000 \
   --app-name="ncmpcpp" \
   -h string:x-canonical-private-synchronous:music \
-  -i "$TMP_COVER_PATH" \
+  -i "$ICON_PATH" \
   "$current_title" "$current_artist"

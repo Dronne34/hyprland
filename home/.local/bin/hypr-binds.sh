@@ -4,7 +4,7 @@ if pkill -x wofi; then
   exit 0
 fi
 
-CHOICE=$(python3 - <<'PY' | wofi --dmenu --insensitive --allow-markup --prompt "Hyprland Keybinds:" --width 950 --height 550 --hide-scroll
+CHOICE=$(python3 - <<'PY' | wofi --dmenu --insensitive --allow-markup --prompt "Hyprland Keybinds:" --width 1100 --height 650 --hide-scroll
 import re, os, html
 
 files = [
