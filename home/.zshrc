@@ -17,9 +17,9 @@ export SUDO_PROMPT=$'\033[1;31m┃\033[0m \033[1;33m   PRIVILEGED ACCESS\033[0m 
 
 
 # Istoric Zsh
-export HISTFILE=~/.histfile
 export HISTSIZE=1000000
 export SAVEHIST=1000000
+export HISTFILE=~/.histfile
 setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_REDUCE_BLANKS
 setopt INC_APPEND_HISTORY_TIME
@@ -27,8 +27,8 @@ setopt INC_APPEND_HISTORY_TIME
 # Plugin-uri
 fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
 plugins=(git gh man fzf history archlinux colorize colored-man-pages zsh-autosuggestions zsh-syntax-highlighting)
-
 source $ZSH/oh-my-zsh.sh
+
 
 # Setări NNN
 export NNN_PLUG="y:.cbcp;o:fzopen;m:nmount;x:!chmod +x $nnn;t:preview-tui"
