@@ -1,7 +1,7 @@
 
 * {
     font-family: "Balsamic Sans Regular", "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
-    font-size: 18px;
+    font-size: 18.5px;
     font-weight: 300;
     border: none;
     border-radius: 0;
@@ -127,7 +127,7 @@ window#waybar #window label {
 }
 #mpd {
     /* background-color: rgba(247, 118, 142, 0.12); */
-    color: #f7768e;
+    color: #50fa7b;
     border-radius: 6px;
     margin: 0px 5 0px 10px;
     padding: 0 15px;
@@ -135,5 +135,24 @@ window#waybar #window label {
 
 #mpd.paused {
     /* background-color: rgba(255, 255, 255, 0.06); */
-    color: #a9b1d6;
+    color: #7dcfff;
+}
+
+#custom-mail {
+    padding: 0 10px;
+    color: #cdd6f4;
+}
+
+#custom-mail.unread {
+    color: #f38ba8;
+    font-weight: bold;
+}
+#custom-weather {
+    margin-right: 10px;
+    color: #b4befe;
+}
+#custom-git {
+    margin-right: 10px;
+    color: #dff345;
+
 }
